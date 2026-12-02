@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Authorization complete</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16">
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f1ea;
+      color: #1c1915;
+    }
+    main {
+      max-width: 36rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.25rem 3rem;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+    p { line-height: 1.5; margin: 0 0 1rem; }
+    .app { color: #5c564c; font-size: 0.95rem; }
+    section {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #d9d3c7;
+    }
+    h2 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+      color: #5c564c;
+    }
+    dl { margin: 0; }
+    dt {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      margin-top: 0.75rem;
+    }
+    dd {
+      margin: 0.2rem 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    .empty { color: #5c564c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Authorization complete</h1>
+    <p>TikTok has returned to this callback page. You can close this window.</p>
+    <p class="app">App: LAFENGGO-CML-TH</p>
+    <section aria-label="Callback parameters">
+      <h2>Callback parameters</h2>
+      <p id="summary" class="empty">No query string was included in this visit.</p>
+      <dl id="params"></dl>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var summary = document.getElementById("summary");
+      var list = document.getElementById("params");
+      var names = ["auth_code", "code", "state", "scopes", "error", "error_description"];
+      var shown = {};
+      function add(name, value) {
+        if (value === null || shown[name]) return;
+        shown[name] = true;
+        var term = document.createElement("dt");
+        term.textContent = name;
+        var detail = document.createElement("dd");
+        detail.textContent = value;
+        list.appendChild(term);
+        list.appendChild(detail);
+      }
+      names.forEach(function (name) {
+        if (params.has(name)) add(name, params.get(name));
+      });
+      params.forEach(function (value, name) { add(name, value); });
+      if (window.location.search) add("query", window.location.search);
+      if (window.location.search) {
+        summary.textContent = "These values are shown only in this browser. They are not sent anywhere.";
+      }
+    })();
+  </script>
+</body>
+</html>
